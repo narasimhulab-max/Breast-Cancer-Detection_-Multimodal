@@ -2,10 +2,13 @@ numpy
 pandas
 matplotlib
 Pillow
+opencv-python
+albumentations
 tqdm
 scikit-learn
 torch
 torchvision
 timm
+grad-cam
 jupyter
 ipykernel
