@@ -41,3 +41,73 @@ All baseline experiments below have completed end-to-end training on Kaggle GPUs
 ## 3. Ready for Review 3 Execution (Pre-Registered in Review 2)
 * **`PLANB-01A`:** Stage-1 RSNA (`54,706` mammograms, `512×344`, 4-task loss) $\rightarrow$ Stage-2 EMBED `EXP-10B` (`1536×1024`). Isolates pure domain pretraining gain over ImageNet (`0.7247` Biopsy baseline).
 * **`PLANB-01B`:** Stage-1 RSNA $\rightarrow$ Stage-2 `BilateralBreastFusionNet` (`20,688,666` params, `1024×680`, `CC+MLO` attention + zero-bias `|L-R|` + `age`/`tissueden` MLP). Evaluates full Review 2 delta across 3 seeds against `EXP-10B`.
+
+---
+
+## 4. Review 2 Key Findings and Research Decisions
+
+### 4.1 Major Findings
+
+Based on the completed baseline experiments:
+
+1. Weighted BCE with true shuffle and GeM pooling performed better than the tested focal-loss configurations.
+2. Increasing image resolution to 1536×1024 improved the performance of the restricted 2:3 cohort.
+3. Rotating 2:3 sampling helped address overfitting observed in earlier experiments.
+4. Increasing model parameters alone did not consistently improve performance.
+5. EXP-10B was selected as the adopted single-view mammography baseline.
+
+### 4.2 Important Research Decision
+
+The team decided to prioritize genuine intra-patient mammography and clinical metadata fusion before introducing ultrasound fusion.
+
+This avoids creating artificial multimodal patient pairs from unrelated datasets and helps maintain clinically meaningful relationships between imaging and patient information.
+
+Ultrasound fusion remains a planned Phase-3 extension, subject to the availability of appropriately paired data.
+
+## 5. Review 3 Execution Roadmap
+
+### Phase 1: Domain-Specific Pretraining
+
+Execute PLANB-01A:
+- Pretrain using the RSNA dataset.
+- Use four prediction tasks: cancer, biopsy, BI-RADS 0 and breast density.
+- Fine-tune on the EMBED dataset.
+- Compare against the existing EXP-10B baseline.
+
+### Phase 2: Bilateral Mammography Fusion
+
+Execute PLANB-01B:
+- Develop the BilateralBreastFusionNet architecture.
+- Process CC and MLO views.
+- Incorporate bilateral asymmetry information.
+- Combine imaging features with age and tissue density.
+- Evaluate performance across three random seeds.
+
+### Phase 3: Explainability and Reliability
+
+Planned work:
+- Implement Grad-CAM visualizations.
+- Study attention-based feature explanations.
+- Evaluate probability calibration.
+- Investigate uncertainty estimation.
+
+### Phase 4: Multimodal Extension
+
+After completing the mammography and clinical metadata fusion:
+- Investigate clinically paired ultrasound data.
+- Develop ultrasound feature extraction.
+- Explore multimodal fusion strategies.
+- Compare against mammography-only and mammography-plus-clinical baselines.
+
+## 6. Review 3 Success Criteria
+
+The following will be evaluated:
+
+- Improvement over the EXP-10B baseline.
+- Performance consistency across three random seeds.
+- Patient-level data separation.
+- Generalization on held-out test data.
+- Performance across clinically relevant subgroups.
+- Reliability and interpretability of model predictions.
+
+All planned experiments will be reported separately from completed and verified experiments.
