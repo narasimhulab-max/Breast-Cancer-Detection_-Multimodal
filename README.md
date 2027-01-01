@@ -5,7 +5,7 @@
 **Batch:** AIML-A3 (`VVIT`, Dept. of CSE – AI&ML)  
 **Project guide:** Dr. N. Balayesu, Associate Professor, CSM, VVIT  
 **Team Members & Math Ownership:**
-| Member | Regd. No. | Review 2 Owned Stages & Docs |
+| Member | Regd. No. | Review 2 Owned Stages & Documentation |
 | :--- | :--- | :--- |
 | **Dalveer Singh** *(Team Lead)* | `23BQ1A6126` | Stage 4 (`Calib/Pool/XAI`), Notation (§1–2), Delta & Cost (`05_stage4...`, `06_delta...`) |
 | **Chakrala Venkat** | `23BQ1A6119` | Stage 1 (`Data & Split`), Mechanism, Prediction & Carry-Over (`02_stage1...`, `06_delta...`) |
